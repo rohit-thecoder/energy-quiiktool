@@ -833,4 +833,27 @@ progress {
   }
 }
 
-.diagram{margin:16px 0}.diagram svg{max-height:145px;width:100%}.diagram figcaption{font-size:.85rem;color:#37534b}
+.diagram {
+  margin: 16px 0;
+}
+.diagram svg {
+  max-height: 145px;
+  width: 100%;
+}
+.diagram figcaption {
+  font-size: 0.85rem;
+  color: #37534b;
+}
+
+@media (max-width: 360px) {
+  .navend > a {
+    display: none;
+  }
+  .nav .brand {
+    font-size: 1rem;
+  }
+  .nav .brand img {
+    width: 29px;
+    height: 29px;
+  }
+}

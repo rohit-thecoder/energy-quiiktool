@@ -157,3 +157,20 @@ test("Keyboard path and monthly yield use entered irradiance", async ({
     .click();
   await expect(page.getByText("Feb · 560 kWh")).toBeVisible();
 });
+
+test("Narrow header fits with wider system font metrics", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 850 });
+  await page.goto("/");
+  await page.addStyleTag({
+    content: ":root{font-family:'DejaVu Sans',sans-serif;letter-spacing:.02em}",
+  });
+  expect(
+    await page
+      .locator(".navend")
+      .evaluate((el) => el.getBoundingClientRect().right <= innerWidth),
+  ).toBeTruthy();
+  await page.getByLabel("Open navigation").click();
+  await expect(
+    page.locator(".mobile").getByRole("link", { name: "All tools" }),
+  ).toBeVisible();
+});
