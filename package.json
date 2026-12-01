@@ -1,0 +1,36 @@
+{
+  "name": "energy-quiiktool",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app lib",
+    "test": "node --experimental-strip-types --test tests/engines.test.mjs",
+    "test:e2e": "playwright test",
+    "seo:check": "node scripts/verify.mjs",
+    "verify:export": "node scripts/verify.mjs",
+    "preview:static": "python3 -m http.server 4173 --directory out"
+  },
+  "dependencies": {
+    "autoprefixer": "^10.4.20",
+    "lucide-react": "^0.577.0",
+    "next": "^16.0.0",
+    "postcss": "^8.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwindcss": "^3.4.17"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16",
+    "prettier": "^3.10.1",
+    "typescript": "~5.9.3"
+  }
+}

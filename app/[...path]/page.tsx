@@ -1,0 +1,231 @@
+import { Ad } from "../Services";
+import { notFound } from "next/navigation";
+import { categories, tools, url, calculate } from "../../lib/engine";
+import { pages, cards, advanced } from "../../lib/pages";
+import { guideData, info, sources, domain } from "../../lib/content";
+import { Card } from "../Cards";
+import Directory from "../Directory";
+import Calc from "../Calc";
+import Compare from "../Compare";
+import { Planner, Simulator } from "../Advanced";
+type Props = { params: Promise<{ path: string[] }> };
+export const dynamicParams = false;
+export const generateStaticParams = () =>
+  Object.keys(pages).map((s) => ({ path: s.split("/") }));
+export async function generateMetadata({ params }: Props) {
+  const key = (await params).path.join("/");
+  if (!pages[key]) return {};
+  const [title, description] = pages[key];
+  return {
+    title,
+    description,
+    alternates: { canonical: "/" + key + "/" },
+    robots: ["favorites", "recent-tools", "compare"].includes(key)
+      ? { index: false, follow: true }
+      : undefined,
+    openGraph: {
+      title,
+      description,
+      url: domain + "/" + key + "/",
+      images: ["/social.png"],
+    },
+  };
+}
+export default async function Page({ params }: Props) {
+  const path = (await params).path,
+    key = path.join("/"),
+    data = pages[key];
+  if (!data) notFound();
+  const [title, desc] = data,
+    t = tools.find((t) => url(t) === "/" + key + "/"),
+    g = guideData.find((g) => "guides/" + g[0] === key),
+    ref = t ? sources[t.category as keyof typeof sources] : null,
+    related = cards
+      .filter((c) => c.category === path[0] && c.href !== "/" + key + "/")
+      .slice(0, 3),
+    parent = categories[path[0]] ?? "Guides";
+  const breadcrumbs = [
+    ["Home", "/"],
+    ...(path.length > 1 ? [[parent, "/" + path[0] + "/"]] : []),
+    [title, "/" + key + "/"],
+  ];
+  return (
+    <div className="wrap inner">
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: breadcrumbs.map(([name, href], i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name,
+            item: domain + href,
+          })),
+        })}
+      </script>
+      <nav className="crumb" aria-label="Breadcrumb">
+        {breadcrumbs.slice(0, -1).map(([n, u]) => (
+          <span key={u}>
+            <a href={u}>{n}</a> /{" "}
+          </span>
+        ))}
+        {title}
+      </nav>
+      <h1>{title}</h1>
+      <p className="lead">{desc}</p>
+      {(key === "tools" || key === "favorites" || key === "recent-tools") && (
+        <Directory
+          items={cards}
+          categories={categories}
+          mode={key === "tools" ? undefined : key}
+        />
+      )}
+      {categories[key] && (
+        <div className="cards">
+          {cards
+            .filter((c) => c.category === key)
+            .map((c) => (
+              <Card key={c.href} item={c} />
+            ))}
+        </div>
+      )}
+      {t && (
+        <>
+          <Calc slug={t.slug} />
+          <article className="reading" id="method">
+            <h2>How this calculation works</h2>
+            <p>{t.formula}</p>
+            <h3>Worked example</h3>
+            <p>
+              {t.fields.map((f) => f.label + " = " + f.initial).join(" · ")}.
+            </p>
+            <p>
+              With these inputs,{" "}
+              {calculate(
+                t,
+                t.fields.map((f) => f.initial),
+              )
+                .map(
+                  ([k, n, u]) =>
+                    k.toLowerCase() +
+                    " is " +
+                    (typeof n === "number"
+                      ? new Intl.NumberFormat("en", {
+                          maximumFractionDigits: 3,
+                        }).format(n)
+                      : n) +
+                    " " +
+                    (u === "money" ? "currency units" : u),
+                )
+                .join(". ")}
+              .
+            </p>
+            <h3>Assumptions and limits</h3>
+            <p>
+              {
+                {
+                  battery:
+                    "Check the manufacturer’s rated discharge rate, temperature limits, cutoff and surge capability. This estimate cannot establish suitability for a critical load.",
+                  solar:
+                    "Use array-plane solar resource data for the site. Seasonal variation, shading and mounting constraints can change output. Confirm equipment selection with a qualified installer.",
+                  electrical:
+                    "Educational calculation for the stated conditions. Conductor sizing, overcurrent protection and installation safety require a qualified local assessment.",
+                  ev: "Driving conditions, battery temperature, accessory loads, charging taper and station fees can change actual costs and time.",
+                  electricity:
+                    "Use metered energy or average operating power. Billing rules, taxes, minimum charges and adjustments vary by provider.",
+                  renewable:
+                    "Document the geography, year and operational or lifecycle boundary of any emissions factor. Resource inputs should describe the actual site.",
+                  efficiency:
+                    "Match the baseline and alternative over the same operating period. Weather, occupancy and equipment condition can change measured savings.",
+                  "business-energy":
+                    "Use the billing demand and rate schedule for your contract. Ratchets, reactive power penalties and seasonal fees may need separate treatment.",
+                }[t.category]
+              }
+            </p>
+            {ref && <a href={ref[1]}>{ref[0]} ↗</a>}
+          </article>
+        </>
+      )}
+      {"/" + key + "/" === advanced[0].href && <Planner />}
+      {"/" + key + "/" === advanced[1].href && (
+        <>
+          <Simulator />
+          <p>
+            Cash flow uses end-of-year discounting, constant export rates and
+            maintenance. Optional loans use equal annual payments. ROI uses the
+            upfront cash investment. Intra-year break-even uses linear
+            interpolation. Generation and consumption are balanced annually.
+          </p>
+        </>
+      )}
+      {key === "compare" && <Compare />}
+      {key === "guides" && (
+        <div className="cards">
+          {guideData.map(([s, n, c, h, p]) => (
+            <Card
+              key={s}
+              item={{
+                href: "/guides/" + s + "/",
+                name: n,
+                category: c,
+                purpose: h + ". " + p,
+              }}
+            />
+          ))}
+        </div>
+      )}
+      {g && (
+        <article className="reading">
+          <p>Energy QuiikTool · Published 1 December 2026</p>
+          {[3, 5, 7].map((i) => (
+            <section key={i}>
+              <h2>{g[i]}</h2>
+              <p>{g[i + 1]}</p>
+            </section>
+          ))}
+          <a href={"/" + g[2] + "/"}>
+            Explore {categories[g[2]].toLowerCase()} tools →
+          </a>
+          <p>
+            <a href={sources[g[2] as keyof typeof sources][1]}>
+              {sources[g[2] as keyof typeof sources][0]} ↗
+            </a>
+          </p>
+        </article>
+      )}
+      {info[key] && (
+        <article className="reading">
+          <p>{info[key][2]}</p>
+          {key === "contact" && (
+            <a href="https://github.com/rohit-thecoder/energy-quiiktool/issues">
+              Open the project issue tracker ↗
+            </a>
+          )}
+          {key === "accessibility" && (
+            <a href="/contact/">Report an accessibility issue →</a>
+          )}
+          {["methodology", "sources"].includes(key) &&
+            Object.entries(sources).map(([k, [n, u]]) => (
+              <p key={k}>
+                <b>{categories[k]}</b>
+                <br />
+                <a href={u}>{n} ↗</a>
+              </p>
+            ))}
+        </article>
+      )}
+      {t && <Ad place="bottom" />}
+      {g && <Ad place="content" />}
+      {path.length === 2 && related.length > 0 && (
+        <section className="section">
+          <h2>Related calculators</h2>
+          <div className="cards">
+            {related.map((c) => (
+              <Card key={c.href} item={c} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
