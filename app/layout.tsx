@@ -1,11 +1,15 @@
 import { Analytics } from "./Services";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Menu, Search } from "lucide-react";
+import { Search } from "lucide-react";
+import { Google_Sans_Flex } from "next/font/google";
+import { DesktopNav, MobileNav, MobileLocation } from "./Navigation";
 import Prefs from "./Prefs";
-import { categories } from "../lib/engine";
 import { domain } from "../lib/content";
 import "./style.css";
+import "./design.css";
+
+const sans = Google_Sans_Flex({ subsets: ["latin"], weight: "variable", display: "swap", variable: "--font-energy", adjustFontFallback: false, fallback: ["Arial", "sans-serif"] });
 export const metadata: Metadata = {
   metadataBase: new URL(domain),
   title: {
@@ -20,16 +24,14 @@ export const metadata: Metadata = {
 function Brand() {
   return (
     <a className="brand" href="/">
-      <Image src="/mark.svg" alt="" width={34} height={34} />
-      <span>
-        Energy <b>QuiikTool</b>
-      </span>
+      <Image src="/mark.svg" alt="" width={39} height={39} />
+      <span>Energy <b>QuiikTool</b></span>
     </a>
   );
 }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={sans.variable}>
       <body>
         <a className="skip" href="#main">
           Skip to content
@@ -37,37 +39,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <header>
           <div className="wrap nav">
             <Brand />
-            <nav className="wide">
-              <a href="/tools/">All tools</a>
-              <a href="/solar/">Solar</a>
-              <a href="/electricity/">Electricity</a>
-              <a href="/battery/">Battery</a>
-              <a href="/ev/">EV</a>
-              <a href="/guides/">Guides</a>
-            </nav>
+            <DesktopNav />
             <div className="navend">
-              <a href="/tools/#search" aria-label="Search tools">
+              <a className="navSearch" href="/tools/#search" aria-label="Search tools">
                 <Search size={19} />
               </a>
               <Prefs />
-              <details className="mobile">
-                <summary aria-label="Open navigation">
-                  <Menu />
-                </summary>
-                <nav className="popover">
-                  {[
-                    ["tools", "All tools"],
-                    ...Object.entries(categories),
-                    ["guides", "Guides"],
-                  ].map(([s, n]) => (
-                    <a key={s} href={"/" + s + "/"}>
-                      {n}
-                    </a>
-                  ))}
-                </nav>
-              </details>
+              <MobileNav />
             </div>
           </div>
+          <MobileLocation />
         </header>
         <main id="main">{children}</main>
         <footer>

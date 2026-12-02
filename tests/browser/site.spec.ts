@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { tools, url } from "../../lib/engine";
+import { categories, tools, url } from "../../lib/engine";
 for (const t of tools)
   test(t.name, async ({ page }) => {
     await page.goto(url(t));
@@ -173,4 +173,21 @@ test("Narrow header fits with wider system font metrics", async ({ page }) => {
   await expect(
     page.locator(".mobile").getByRole("link", { name: "All tools" }),
   ).toBeVisible();
+});
+
+test("Active navigation, search reset and calculator guide", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/tools/");
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "All tools" })).toHaveAttribute("aria-current", "page");
+  await page.getByLabel("Search calculators").fill("UPS");
+  await expect(page.locator(".card").first()).toBeVisible();
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await expect(page.getByLabel("Search calculators")).toHaveValue("");
+  await page.goto("/solar/solar-panel-calculator/");
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Solar", exact: true })).toHaveAttribute("aria-current", "location");
+  await expect(page.getByRole("heading", { name: "How this calculation works" })).toBeVisible();
+  await expect(page.locator(".guideDetails").getByRole("heading", { name: "Worked example" })).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.getByLabel("Open navigation").click();
+  await expect(page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: categories.solar, exact: true })).toHaveAttribute("aria-current", "location");
 });

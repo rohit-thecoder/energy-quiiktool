@@ -1,7 +1,7 @@
 "use client";
 import { useState, useSyncExternalStore } from "react";
 import { track } from "./Services";
-import { Search } from "lucide-react";
+import { Search, X, SlidersHorizontal } from "lucide-react";
 import { Card, type CardData } from "./Cards";
 import { strings, useStored } from "./storage";
 const subscribe = () => () => {};
@@ -64,8 +64,8 @@ export default function Directory({
   return (
     <>
       <div className="filters">
-        <label className="search">
-          <Search size={19} />
+        <div className="search" role="search">
+          <Search size={21} aria-hidden="true" />
           <input
             id="search"
             aria-label="Search calculators"
@@ -76,7 +76,9 @@ export default function Directory({
               setQ(e.target.value);
             }}
           />
-        </label>
+          {q && <button type="button" className="clearSearch" aria-label="Clear search" onClick={() => setQ("")}><X size={17} /></button>}
+        </div>
+        <div className="categoryFilter"><SlidersHorizontal size={17} aria-hidden="true" />
         <select
           aria-label="Filter by category"
           value={cat}
@@ -88,9 +90,9 @@ export default function Directory({
               {n}
             </option>
           ))}
-        </select>
+        </select></div>
       </div>
-      <p role="status">
+      <p role="status" className="searchCount">
         {filtered.length} {filtered.length === 1 ? "tool" : "tools"}
       </p>
       <div className="cards">
@@ -99,7 +101,7 @@ export default function Directory({
         ))}
       </div>
       {!filtered.length && (
-        <p>
+        <p className="emptyState">
           {mode === "favorites"
             ? "Use Favorite on a calculator to keep it here."
             : mode === "recent-tools"

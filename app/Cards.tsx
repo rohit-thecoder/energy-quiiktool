@@ -8,6 +8,9 @@ import {
   Wind,
   Factory,
   ArrowUpRight,
+  Calculator,
+  BookOpen,
+  LayoutDashboard,
 } from "lucide-react";
 export const icons = {
   solar: Sun,
@@ -34,14 +37,19 @@ export type CardData = {
   category: string;
 };
 export function Card({ item }: { item: CardData }) {
+  const guide = item.href.startsWith("/guides/");
+  const planner = /planner|simulator/.test(item.href);
+  const Watermark = guide ? BookOpen : planner ? LayoutDashboard : Calculator;
   return (
-    <a className="card" href={item.href}>
+    <a className="card" href={item.href} data-category={item.category}>
+      <Watermark className="cardWatermark" size={100} strokeWidth={0.9} aria-hidden="true" />
       <div className="row">
         <Icon cat={item.category} />
-        <ArrowUpRight size={17} />
+        <span className="cardArrow"><ArrowUpRight size={18} aria-hidden="true" /></span>
       </div>
       <h3>{item.name}</h3>
       <p>{item.purpose}</p>
+      <span className="cardKind" aria-hidden="true">{guide ? "Read guide" : planner ? "Open planning tool" : "Open calculator"} <span>→</span></span>
     </a>
   );
 }

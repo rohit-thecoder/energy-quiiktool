@@ -1,6 +1,5 @@
 import { Ad } from "./Services";
-import Image from "next/image";
-import { ArrowRight, BookOpen, Search, Sun } from "lucide-react";
+import { ArrowRight, BookOpen, Search, Sun, BatteryCharging, Zap, Leaf, CarFront, ShieldCheck, Globe2 } from "lucide-react";
 import { Card, Icon } from "./Cards";
 import { cards, advanced } from "../lib/pages";
 import { categories } from "../lib/engine";
@@ -12,55 +11,44 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="wrap heroGrid">
-          <div>
-            <div className="eyebrow">
-              <Sun size={17} /> Solar &amp; electricity calculators
-            </div>
-            <h1>
-              Smarter Energy
-              <br />
-              <em>Decisions</em> Start Here
-            </h1>
-            <p>
-              Calculate solar output, electricity bills, battery backup and EV
-              charging costs using your own local rates.
-            </p>
+          <div className="heroOrbit heroOrbitLeft" aria-hidden="true">
+            <div className="orbitTile orbitSun"><Sun size={32} strokeWidth={1.5} /></div>
+            <div className="orbitTile orbitBolt"><Zap size={24} strokeWidth={1.6} /></div>
+            <span className="orbitDot" />
+          </div>
+          <div className="heroCopy">
+            <div className="eyebrow"><Sun size={16} /> YOUR EVERYDAY ENERGY TOOLKIT</div>
+            <h1>Smarter energy<br /><em>decisions</em> start here.</h1>
+            <p>Calculate solar output, electricity bills, battery backup and EV charging costs using your own local rates.</p>
             <div className="actions">
-              <a className="primary" href="/tools/">
-                Explore all tools <ArrowRight size={16} />
-              </a>
-              <a className="secondary" href="/guides/">
-                <BookOpen size={16} />
-                Read the guides
-              </a>
+              <a className="primary" href="/tools/">Explore all tools <ArrowRight size={17} /></a>
+              <a className="secondary" href="/guides/"><BookOpen size={17} /> Read the guides</a>
+            </div>
+            <form className="homeSearch" action="/tools/" role="search">
+              <Search size={22} aria-hidden="true" />
+              <input name="q" aria-label="Search energy tools" placeholder="Search calculators, appliances or conversions" />
+              <button type="submit">Search <ArrowRight size={16} /></button>
+            </form>
+            <div className="heroSuggestions">
+              <span>Popular:</span>
+              <a href="/tools/?q=solar">Solar</a>
+              <a href="/tools/?q=electricity+bill">Electricity bill</a>
+              <a href="/tools/?q=battery">Battery backup</a>
+            </div>
+            <div className="heroTrust">
+              <span><ShieldCheck size={16} /> No account needed</span>
+              <span><Globe2 size={16} /> Local rates worldwide</span>
+              <span><Leaf size={16} /> Transparent formulas</span>
             </div>
           </div>
-          <figure className="landscape">
-            <Image
-              src="/landscape.svg"
-              alt="Solar panels and wind turbines in a green river valley"
-              width={680}
-              height={410}
-              priority
-            />
-            <figcaption>
-              <span className="liveDot" /> Renewable energy landscape
-            </figcaption>
-          </figure>
+          <div className="heroOrbit heroOrbitRight" aria-hidden="true">
+            <div className="orbitTile orbitBattery"><BatteryCharging size={31} strokeWidth={1.5} /></div>
+            <div className="orbitTile orbitCar"><CarFront size={25} strokeWidth={1.5} /></div>
+            <span className="orbitDot" />
+          </div>
         </div>
       </section>
       <div className="wrap">
-        <form className="homeSearch" action="/tools/">
-          <Search size={21} />
-          <input
-            name="q"
-            aria-label="Search energy tools"
-            placeholder="Search energy tools, appliances or conversions…"
-          />
-          <button>
-            Search <ArrowRight size={15} />
-          </button>
-        </form>
         <section className="section">
           <div className="sectionHead">
             <div>
@@ -71,7 +59,8 @@ export default function Home() {
           </div>
           <div className="categoryGrid">
             {Object.entries(categories).map(([k, n]) => (
-              <a key={k} href={"/" + k + "/"}>
+              <a key={k} href={"/" + k + "/"} data-category={k}>
+                <span className="categoryWatermark" aria-hidden="true"><Icon cat={k} /></span>
                 <Icon cat={k} />
                 <div>
                   <b>{n}</b>

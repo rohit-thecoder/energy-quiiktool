@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { categories, tools, url, calculate } from "../../lib/engine";
 import { pages, cards, advanced } from "../../lib/pages";
 import { guideData, info, sources, domain } from "../../lib/content";
-import { Card } from "../Cards";
+import { Card, Icon } from "../Cards";
+import { Calculator, BookOpen, FileText, Lightbulb, ShieldCheck } from "lucide-react";
 import Directory from "../Directory";
 import Calc from "../Calc";
 import Compare from "../Compare";
@@ -71,8 +72,14 @@ export default async function Page({ params }: Props) {
         ))}
         {title}
       </nav>
-      <h1>{title}</h1>
-      <p className="lead">{desc}</p>
+      <div className="pageIntro" data-category={path[0]}>
+        <div className="pageIntroContent">
+          <div className="pageKicker">{t || categories[path[0]] ? <Icon cat={path[0]} /> : key === "guides" || g ? <BookOpen size={23} /> : <FileText size={23} />}<span>{t ? categories[t.category] + " / Calculator" : categories[path[0]] ?? "Energy QuiikTool"}</span></div>
+          <h1>{title}</h1>
+          <p className="lead">{desc}</p>
+        </div>
+        {t && <Calculator className="introWatermark" size={150} strokeWidth={0.8} aria-hidden="true" />}
+      </div>
       {(key === "tools" || key === "favorites" || key === "recent-tools") && (
         <Directory
           items={cards}
@@ -92,10 +99,10 @@ export default async function Page({ params }: Props) {
       {t && (
         <>
           <Calc slug={t.slug} />
-          <article className="reading" id="method">
-            <h2>How this calculation works</h2>
-            <p>{t.formula}</p>
-            <h3>Worked example</h3>
+          <article className="reading calculatorGuide" id="method" aria-labelledby="method-title">
+            <div className="guideHeading"><BookOpen size={24} aria-hidden="true" /><div><small>CALCULATOR GUIDE</small><h2 id="method-title">How this calculation works</h2><p>{t.purpose}</p></div></div>
+            <div className="guidePanel formulaPanel"><h3><Calculator size={19} aria-hidden="true" /> Formula</h3><p>{t.formula}</p></div>
+            <div className="guideDetails"><section className="guidePanel examplePanel"><h3><Lightbulb size={19} aria-hidden="true" /> Worked example</h3>
             <p>
               {t.fields.map((f) => f.label + " = " + f.initial).join(" · ")}.
             </p>
@@ -120,7 +127,7 @@ export default async function Page({ params }: Props) {
                 .join(". ")}
               .
             </p>
-            <h3>Assumptions and limits</h3>
+            </section><section className="guidePanel limitsPanel"><h3><ShieldCheck size={19} aria-hidden="true" /> Assumptions and limits</h3>
             <p>
               {
                 {
@@ -142,20 +149,21 @@ export default async function Page({ params }: Props) {
                 }[t.category]
               }
             </p>
-            {ref && <a href={ref[1]}>{ref[0]} ↗</a>}
+            </section></div>
+            {ref && <div className="guideSource"><span>Reference source</span><a href={ref[1]}>{ref[0]} ↗</a></div>}
           </article>
         </>
       )}
-      {"/" + key + "/" === advanced[0].href && <Planner />}
+      {"/" + key + "/" === advanced[0].href && <><Planner /><article className="reading calculatorGuide"><div className="guideHeading"><BookOpen size={24} aria-hidden="true" /><div><small>PLANNER GUIDE</small><h2>Understanding your household energy budget</h2></div></div><div className="guidePanel formulaPanel"><p>Enter appliance power, daily hours and your local electricity rate. Review the annual estimate and compare appliances to identify larger electricity costs. Actual usage varies by equipment and operating conditions.</p></div></article></>}
       {"/" + key + "/" === advanced[1].href && (
         <>
           <Simulator />
-          <p>
+          <article className="reading calculatorGuide"><div className="guideHeading"><BookOpen size={24} aria-hidden="true" /><div><small>SIMULATOR GUIDE</small><h2>Understanding the investment model</h2></div></div><div className="guidePanel formulaPanel"><p>
             Cash flow uses end-of-year discounting, constant export rates and
             maintenance. Optional loans use equal annual payments. ROI uses the
             upfront cash investment. Intra-year break-even uses linear
             interpolation. Generation and consumption are balanced annually.
-          </p>
+          </p></div></article>
         </>
       )}
       {key === "compare" && <Compare />}
