@@ -7,5 +7,5 @@ export default function sitemap() {
     ...Object.keys(pages)
       .filter((k) => !["favorites", "recent-tools", "compare"].includes(k))
       .map((k) => "/" + k + "/"),
-  ].map((path) => ({ url: domain + path }));
+  ].map((path) => ({ url: domain + path, ...(path.startsWith("/guides/") && path !== "/guides/" ? { lastModified: "2026-12-02" } : {}) }));
 }

@@ -1,6 +1,6 @@
 # Capability inventory
 
-100 brief items mapped to 54 formula pages and one household planner. A separate solar investment simulator brings the published total to 56 calculator and planning pages. There are 21 educational guides. The original ID is stable across consolidated capabilities.
+112 inventory capabilities mapped to 66 formula pages and one household planner. A separate solar investment simulator brings the published total to 68 calculator and planning pages. There are 21 educational guides. The original ID is stable across consolidated capabilities.
 
 | Original ID | Requested capability | Published implementation | Canonical path |
 |---:|---|---|---|
@@ -104,5 +104,17 @@
 | 98 | Generator Fuel Cost Calculator | Generator fuel cost calculator | /business-energy/generator-fuel-cost-calculator/ |
 | 99 | Business Peak Demand Cost Calculator | Commercial electricity bill estimator | /business-energy/commercial-electricity-bill-estimator/ |
 | 100 | Commercial Solar Payback Calculator | Commercial solar payback calculator | /business-energy/commercial-solar-payback-calculator/ |
+| 101 | Average electricity rate calculator | Average electricity rate calculator | /electricity/average-electricity-rate-calculator/ |
+| 102 | Three tier electricity bill calculator | Three tier electricity bill calculator | /electricity/three-tier-electricity-bill-calculator/ |
+| 103 | Solar LCOE calculator | Solar LCOE calculator | /solar/solar-lcoe-calculator/ |
+| 104 | Battery storage cost per delivered kWh calculator | Battery storage cost per delivered kWh calculator | /battery/battery-storage-cost-per-delivered-kwh-calculator/ |
+| 105 | Heat pump water heater savings calculator | Heat pump water heater savings calculator | /efficiency/heat-pump-water-heater-savings-calculator/ |
+| 106 | Pool pump energy savings calculator | Pool pump energy savings calculator | /efficiency/pool-pump-energy-savings-calculator/ |
+| 107 | Micro hydro power calculator | Micro hydro power calculator | /renewable/micro-hydro-power-calculator/ |
+| 108 | Generator electricity cost per kWh calculator | Generator electricity cost per kWh calculator | /business-energy/generator-electricity-cost-per-kwh-calculator/ |
+| 109 | Building energy use intensity calculator | Building energy use intensity calculator | /business-energy/building-energy-use-intensity-calculator/ |
+| 110 | EV home vs public charging cost calculator | EV home vs public charging cost calculator | /ev/ev-home-vs-public-charging-cost-calculator/ |
+| 111 | Dehumidifier electricity cost calculator | Dehumidifier electricity cost calculator | /efficiency/dehumidifier-electricity-cost-calculator/ |
+| 112 | Solar capacity factor calculator | Solar capacity factor calculator | /solar/solar-capacity-factor-calculator/ |
 
 The solar investment simulator is published at /solar/solar-investment-simulator/. All catalog entries are active. See METHODS.md for the limits of each model family.

@@ -7,8 +7,8 @@ export const sources = {
     "https://pvpmc.sandia.gov/modeling-guide/1-weather-design-inputs/plane-of-array-poa-irradiance/",
   ],
   electricity: [
-    "US Department of Energy · Energy Efficiency at Home",
-    "https://www1.eere.energy.gov/education/pdfs/lesson301.pdf",
+    "US Department of Energy · Estimating appliance and home electronic energy use",
+    "https://www.energy.gov/energysaver/estimating-appliance-and-home-electronic-energy-use",
   ],
   ev: [
     "Alternative Fuels Data Center · Vehicle Cost Calculator",

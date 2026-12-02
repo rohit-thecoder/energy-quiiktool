@@ -1,5 +1,6 @@
 import { categories, tools, url } from "./engine";
 import { guideData, info } from "./content";
+import { guideDetails } from "./guide-details";
 export const advanced = [
   {
     name: "My Home Energy Planner",
@@ -28,11 +29,11 @@ export const cards = [
 export const pages: Record<string, [string, string]> = {
   tools: [
     "All energy calculators",
-    "Find a calculator by category, appliance or question.",
+    "Browse " + cards.length + " free solar, electricity, battery, EV, home efficiency, electrical and business energy calculators with editable local rates.",
   ],
   guides: [
     "Energy field guides",
-    "Practical explanations and worked examples for your next energy decision.",
+    "Read " + guideData.length + " practical guides on solar panels, electricity bills, battery backup, EV charging, energy savings and tariffs, with worked examples and FAQs.",
   ],
   favorites: [
     "Favorite calculators",
@@ -57,4 +58,4 @@ for (const [k, v] of Object.entries(categories))
 for (const c of cards) pages[c.href.slice(1, -1)] = [c.name, c.purpose];
 for (const [k, [n, d]] of Object.entries(info)) pages[k] = [n, d];
 for (const [k, n, , h, p] of guideData)
-  pages["guides/" + k] = [n, h + ". " + p];
+  pages["guides/" + k] = [n, guideDetails[k]?.description ?? h + ". " + p];

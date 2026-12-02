@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { tools, calculate } from "../lib/engine.ts";
+import { guideData } from "../lib/content.ts";
+import { guideDetails } from "../lib/guide-details.ts";
 import {
   example,
   planner,
@@ -9,6 +11,18 @@ import {
 } from "../lib/models.ts";
 import { units } from "../lib/units.ts";
 const expected = {
+  101: 0.21428571428571427,
+  102: 87.5,
+  103: 0.11314589760860809,
+  104: 0.31666666666666665,
+  105: 347.7443609022557,
+  106: 162,
+  107: 1.2753,
+  108: 1,
+  109: 70,
+  110: 624,
+  111: 180,
+  112: 17.123287671232877,
   1: 13,
   2: 20,
   4: 8500,
@@ -99,7 +113,7 @@ test("Complete inventory maps to one primary implementation", () => {
   const ids = [40, ...tools.flatMap((t) => t.ids)].sort((a, b) => a - b);
   assert.deepEqual(
     ids,
-    Array.from({ length: 100 }, (_, i) => i + 1),
+    Array.from({ length: 112 }, (_, i) => i + 1),
   );
 });
 test("Reference physics and tariff boundaries", () => {
@@ -151,4 +165,29 @@ test("Financed cash flows subtract scheduled repayments", () => {
   assert.equal(r.rows[0].payment, 150);
   assert.equal(r.rows[2].payment, 0);
   assert.equal(r.balance, 95);
+});
+
+test("New models handle boundaries, efficiency and tariff blocks", () => {
+  assert.equal(run(102, [0,100,300,0.1,0.15,0.25,10])[0],10);
+  assert.throws(()=>run(102,[450,300,100,0.1,0.15,0.25,10]));
+  assert.throws(()=>run(101,[350,10,12]));
+  close(run(103,[1000,100,0,0,0,10])[0],1);
+  close(run(104,[1000,10,100,100,0.2,0])[0],1.2);
+  assert.equal(run(105,[2500,100,1,0.2,1200])[3],"No break-even");
+  close(run(107,[10,20,65,4000])[0],1.2753);
+  close(run(110,[100,18,90,100,0.15,0.4,0,0])[0],3);
+  assert.throws(()=>run(112,[50000,5,8760]));
+});
+
+test("Every published guide has original expanded content, FAQs and valid related tools", () => {
+  const valid = new Set([...tools.map(t => t.slug), "home-energy-planner", "solar-investment-simulator"]);
+  assert.equal(Object.keys(guideDetails).length, guideData.length);
+  for (const [slug] of guideData) {
+    const d = guideDetails[slug];
+    assert.ok(d, slug);
+    assert.ok(d.sections.map(s=>s[1]).join(" ").split(/\s+/).length >= 180, slug + " substantive sections");
+    assert.ok(d.faqs.length >= 2, slug + " FAQs");
+    assert.equal(d.tools.length, 3);
+    for (const s of d.tools) assert.ok(valid.has(s), slug + " invalid related tool " + s);
+  }
 });

@@ -3,13 +3,15 @@ import { ArrowRight, BookOpen, Search, Sun, BatteryCharging, Zap, Leaf, CarFront
 import { Card, Icon } from "./Cards";
 import { cards, advanced } from "../lib/pages";
 import { categories } from "../lib/engine";
-import { guideData } from "../lib/content";
+import { guideData, domain } from "../lib/content";
+import { guideDetails } from "../lib/guide-details";
 import Quick from "./Quick";
 export const metadata = { alternates: { canonical: "/" } };
 export default function Home() {
   return (
     <>
       <section className="hero">
+        <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"WebSite",name:"Energy QuiikTool",url:domain + "/",description:"Free solar, electricity, battery and EV energy calculators."}).replace(/</g,"\\u003c")}</script>
         <div className="wrap heroGrid">
           <div className="heroOrbit heroOrbitLeft" aria-hidden="true">
             <div className="orbitTile orbitSun"><Sun size={32} strokeWidth={1.5} /></div>
@@ -92,6 +94,10 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <section className="section">
+          <div className="sectionHead"><div><small>NEW CALCULATORS</small><h2>More ways to plan your energy costs</h2></div><a href="/tools/">Browse all {cards.length} tools →</a></div>
+          <div className="cards">{["average-electricity-rate-calculator","solar-lcoe-calculator","heat-pump-water-heater-savings-calculator","ev-home-vs-public-charging-cost-calculator","battery-storage-cost-per-delivered-kwh-calculator","building-energy-use-intensity-calculator"].map(slug=>cards.find(c=>c.href.split("/").at(-2)===slug)).filter((c):c is (typeof cards)[number]=>Boolean(c)).map(item=><Card key={item.href} item={item}/>)}</div>
+        </section>
         <Ad place="top" />
         <Quick />
         <section className="section">
@@ -115,7 +121,7 @@ export default function Home() {
                   href: "/guides/" + s + "/",
                   name: n,
                   category: c,
-                  purpose: h + ".",
+                  purpose: guideDetails[s]?.description ?? h + ".",
                 }}
               />
             ))}

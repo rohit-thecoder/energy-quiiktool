@@ -6,3 +6,6 @@ out/
 *.tsbuildinfo
 test-results/
 playwright-report/
+
+/energy-quiiktool-hostinger.zip
+/energy-quiiktool-hostinger.zip.tmp

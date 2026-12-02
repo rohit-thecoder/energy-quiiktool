@@ -99,6 +99,18 @@ const originalNames = [
   "Generator Fuel Cost Calculator",
   "Business Peak Demand Cost Calculator",
   "Commercial Solar Payback Calculator",
+  "Average electricity rate calculator",
+  "Three tier electricity bill calculator",
+  "Solar LCOE calculator",
+  "Battery storage cost per delivered kWh calculator",
+  "Heat pump water heater savings calculator",
+  "Pool pump energy savings calculator",
+  "Micro hydro power calculator",
+  "Generator electricity cost per kWh calculator",
+  "Building energy use intensity calculator",
+  "EV home vs public charging cost calculator",
+  "Dehumidifier electricity cost calculator",
+  "Solar capacity factor calculator",
 ];
 import { tools, url } from "../lib/engine.ts";
 import fs from "node:fs";
@@ -112,7 +124,7 @@ records.sort((a, b) => a[0] - b[0]);
 const text = [
   "# Capability inventory",
   "",
-  "100 brief items mapped to " +
+  "112 inventory capabilities mapped to " +
     tools.length +
     " formula pages and one household planner. A separate solar investment simulator brings the published total to " +
     (tools.length + 2) +

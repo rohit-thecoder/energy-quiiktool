@@ -6,6 +6,18 @@ import { Card, type CardData } from "./Cards";
 import { strings, useStored } from "./storage";
 const subscribe = () => () => {};
 const aliases: Record<string, string> = {
+  "average-electricity-rate-calculator": "effective electricity price average cost per unit actual bill cents per kwh",
+  "three-tier-electricity-bill-calculator": "slab tariff progressive three block rates units",
+  "solar-lcoe-calculator": "levelized levelised cost of energy electricity lifetime solar price per kwh",
+  "battery-storage-cost-per-delivered-kwh-calculator": "lcos levelized cost of storage battery cycles lifetime",
+  "heat-pump-water-heater-savings-calculator": "hybrid water heater geyser electric resistance cost comparison",
+  "pool-pump-energy-savings-calculator": "swimming pool variable speed pump running cost",
+  "micro-hydro-power-calculator": "hydroelectric hydropower head flow turbine generation",
+  "generator-electricity-cost-per-kwh-calculator": "diesel generator operating cost per unit fuel",
+  "building-energy-use-intensity-calculator": "eui building benchmarking site energy square foot square meter",
+  "ev-home-vs-public-charging-cost-calculator": "electric car home charger public station annual charging budget",
+  "dehumidifier-electricity-cost-calculator": "moisture humidity water removal ief electricity cost",
+  "solar-capacity-factor-calculator": "pv specific yield solar plant utilization generation performance",
   "electricity-bill-calculator": "light bill power bill utility bill tariff",
   "appliance-running-cost-calculator":
     "AC bill unit consumption energy cost air conditioner refrigerator electric heater ceiling fan television gaming pc daily monthly annual electricity consumption",

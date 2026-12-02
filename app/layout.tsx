@@ -19,7 +19,8 @@ export const metadata: Metadata = {
   description:
     "Calculate solar production, electricity bills, battery runtime and EV charging costs with editable local assumptions.",
   icons: { icon: "/mark.svg", apple: "/apple-touch-icon.png" },
-  openGraph: { images: ["/social.png"] },
+  openGraph: { siteName: "Energy QuiikTool", type: "website", images: ["/social.png"] },
+  twitter: { card: "summary_large_image", images: ["/social.png"] },
 };
 function Brand() {
   return (

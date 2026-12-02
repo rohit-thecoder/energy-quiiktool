@@ -32,6 +32,11 @@ for (const url of urls) {
     );
     links++;
   }
+  if (p.startsWith("/guides/") && p !== "/guides/") {
+    assert.ok(html.includes("articleContents") && html.includes("articleMeta"), p + " editorial content");
+    assert.ok(html.includes('"@type":"Article"'), p + " Article schema");
+    assert.ok(html.includes("Frequently asked questions"), p + " article FAQ");
+  }
   for (const [, json] of html.matchAll(
     /<script type="application\/ld\+json">([^<]+)<\/script>/g,
   ))

@@ -155,3 +155,16 @@ footer { background: #eef3f9; border-color: var(--edge); }
   .mobileCurrent { display: flex; align-items: center; gap: 8px; padding: 0 0 10px; font-size: .76rem; color: #46576d; }
   .mobileCurrent strong { color: #9a3c06; background: #fff0e3; border-radius: 6px; padding: 4px 9px; font-weight: 650; }
 }
+
+/* Editorial guides are readable, navigable, and use the same visual language. */
+.inner > .reading:has(.articleMeta) { max-width: 960px; padding: clamp(20px,4vw,42px); border: 1px solid var(--edge); border-radius: 20px; background: #fff; margin-inline: auto; }
+.articleMeta { font-size: .85rem; color: #46576d; padding-bottom: 16px; border-bottom: 1px solid var(--edge); }
+.articleContents { padding: 18px 22px; border: 1px solid #d7e3f1; border-radius: 13px; background: linear-gradient(120deg,#f0f5ff,#fffaf4); margin: 22px 0 30px; }
+.articleContents h2 { font-size: 1.15rem; margin: 0 0 12px; }
+.articleContents ol { list-style: decimal; padding-left: 20px; }
+.articleContents li { padding: 4px 0; font-size: .94rem; }
+.articleContents a { text-decoration: underline; text-underline-offset: 3px; }
+.articleSection { margin: 32px 0; scroll-margin-top: 24px; }
+.articleSection p { line-height: 1.82; }
+.articleSection .cards { grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); }
+.articleSection .card p { color: var(--body); }

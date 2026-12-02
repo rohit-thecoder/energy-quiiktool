@@ -2,7 +2,7 @@
 
 ## Use the prebuilt release
 
-Download the static ZIP supplied with the release, or the **energy-quiiktool-hostinger** artifact from a successful GitHub Actions run for the desired commit. Extract it locally. Its top level should contain index.html, 404.html, _next, .htaccess and category directories.
+Download the static ZIP supplied with the release, or the **energy-quiiktool-hostinger** artifact from a successful GitHub Actions run for the desired commit. If downloading the Actions artifact, extract the outer artifact ZIP to find `energy-quiiktool-hostinger.zip`, then extract the inner ZIP locally. Its top level should contain index.html, 404.html, _next, .htaccess and category directories.
 
 1. In hPanel, open the website that will host energy.quiiktool.com. Create or connect that exact subdomain. If the DNS zone and hosting are in different accounts, use the DNS target shown for the hosting website, then verify that the subdomain resolves there.
 2. Find the document root assigned to **energy.quiiktool.com** in hosting settings. Verify it is dedicated to this site. Keep quiiktool.com and its existing files in their own root.
@@ -27,6 +27,14 @@ bun run dev
 ```
 
 Stop the development server before the release build. Defaults work with no environment file.
+
+For a complete validated static ZIP, run:
+
+```sh
+bun run build:hostinger
+```
+
+The command creates `energy-quiiktool-hostinger.zip` in the project root. The archive contains the contents of `out/` directly, including `.htaccess`, not an outer `out` directory. Upload and extract it in the dedicated subdomain document root, then remove the uploaded ZIP. The packaging script uses Node 24 built-ins and works without Python, PowerShell or a system zip utility. Browser tests remain a separate optional local step and run in CI.
 
 ```sh
 bun run lint
