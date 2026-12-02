@@ -33,6 +33,12 @@ for (const url of urls) {
     );
     links++;
   }
+  // Check every script, stylesheet and preload path, decoding Next's dynamic route names.
+  for (const [tag] of html.matchAll(/<(?:link|script|img)\b[^>]*>/g)) {
+    for (const [, asset] of tag.matchAll(/(?:href|src)="(\/_next\/[^"?#]+)"/g)) {
+      assert.ok(fs.existsSync(path.join(root, decodeURIComponent(asset))), p + " missing asset " + asset);
+    }
+  }
   // Check the assets referenced by the exported HTML, not the dev server.
   const styles = [...html.matchAll(/<link\b[^>]*>/g)].map(m=>m[0]).filter(tag=>/\brel="stylesheet"/.test(tag)).map(tag=>tag.match(/\bhref="([^"]+)"/)?.[1]).filter(Boolean);
   assert.ok(styles.length > 0, p + " stylesheet links");
