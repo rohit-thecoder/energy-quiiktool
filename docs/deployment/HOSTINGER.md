@@ -47,7 +47,7 @@ bun run test:e2e
 bun run preview:static
 ```
 
-The local preview uses Python 3 on port 4173. It serves nested files directly. The Apache .htaccess custom error document takes effect on compatible hosting. Build output is in out/. The production server needs no Node process, runtime credentials or database.
+The local preview uses Node.js on port 4173 and works on Windows, macOS and Linux without Python or additional packages. It serves nested files directly and returns the exported 404 page with HTTP status 404. The Apache .htaccess custom error document takes effect on compatible hosting. Build output is in out/. The production server needs no Node process, runtime credentials or database.
 
 ## Advertising, consent and analytics
 
