@@ -87,7 +87,7 @@ for (const w of [320, 375, 390, 768, 1024, 1440, 1920])
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBeTruthy();
-    if (w <= 760) {
+    if (w <= 1240) {
       await page.getByLabel("Open navigation").click();
       await page
         .locator(".mobile")
@@ -190,4 +190,14 @@ test("Active navigation, search reset and calculator guide", async ({ page }) =>
   await page.setViewportSize({ width: 390, height: 850 });
   await page.getByLabel("Open navigation").click();
   await expect(page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("link", { name: categories.solar, exact: true })).toHaveAttribute("aria-current", "location");
+});
+
+test("Expanded guide links to working calculators and article schema", async ({ page }) => {
+  await page.goto("/guides/solar-payback/");
+  await expect(page.getByRole("heading", { name: "Frequently asked questions" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Put the guide into practice" })).toBeVisible();
+  await expect(page.locator('script[type="application/ld+json"]').filter({hasText:'"@type":"Article"'})).toHaveCount(1);
+  await page.getByRole("link", { name: /solar lcoe calculator/i }).click();
+  await page.getByRole("button", { name: "Calculate →", exact: true }).click();
+  await expect(page.locator(".big")).not.toBeEmpty();
 });

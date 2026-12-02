@@ -168,3 +168,25 @@ footer { background: #eef3f9; border-color: var(--edge); }
 .articleSection p { line-height: 1.82; }
 .articleSection .cards { grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); }
 .articleSection .card p { color: var(--body); }
+
+/* Prevent intrinsic grid content from widening the page at tablet breakpoints. */
+.wrap, .section, .quick, .filters, .homeSearch, .card, .foot > div { min-width: 0; }
+.quick { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.quick > *, .quick form, .quick .fields > * { min-width: 0; max-width: 100%; }
+.foot { grid-template-columns: minmax(0,2fr) repeat(3,minmax(0,1fr)); }
+.categoryGrid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.categoryGrid > a { min-width: 0; }
+.categoryGrid > a > div { overflow-wrap: anywhere; }
+.heroCopy, .heroSuggestions, .heroTrust, .sectionHead > div { min-width: 0; max-width: 100%; }
+@media (max-width: 1100px) {
+  .quick { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .quick .fields { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .categoryGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .sectionHead { flex-wrap: wrap; }
+  .foot { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 500px) {
+  .cards, .quick .fields { grid-template-columns: minmax(0,1fr); }
+  .hero .eyebrow { max-width: 100%; }
+}
