@@ -7,7 +7,6 @@ import { DesktopNav, MobileNav, MobileLocation } from "./Navigation";
 import Prefs from "./Prefs";
 import { domain } from "../lib/content";
 import "./style.css";
-import "./design.css";
 
 const sans = Google_Sans_Flex({ subsets: ["latin"], weight: "variable", display: "swap", variable: "--font-energy", adjustFontFallback: false, fallback: ["Arial", "sans-serif"] });
 export const metadata: Metadata = {

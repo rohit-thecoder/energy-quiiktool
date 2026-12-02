@@ -196,8 +196,46 @@ test("Expanded guide links to working calculators and article schema", async ({ 
   await page.goto("/guides/solar-payback/");
   await expect(page.getByRole("heading", { name: "Frequently asked questions" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Put the guide into practice" })).toBeVisible();
-  await expect(page.locator('script[type="application/ld+json"]').filter({hasText:'"@type":"Article"'})).toHaveCount(1);
+  const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes => nodes.map(node => JSON.parse(node.textContent || "{}")));
+  expect(schemas.filter(schema => schema["@type"] === "Article")).toHaveLength(1);
   await page.getByRole("link", { name: /solar lcoe calculator/i }).click();
   await page.getByRole("button", { name: "Calculate →", exact: true }).click();
   await expect(page.locator(".big")).not.toBeEmpty();
+});
+
+test("Production static export preserves premium CSS cascade and font", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const failed: string[] = [];
+  page.on("response", response => { if (response.status() >= 400 && /\.(css|woff2?)(\?|$)/.test(response.url())) failed.push(response.url()); });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready.then(() => true));
+  const theme = await page.evaluate(() => {
+    const element = (selector: string) => document.querySelector<HTMLElement>(selector)!;
+    const style = (selector: string) => getComputedStyle(element(selector));
+    const root = getComputedStyle(document.documentElement);
+    const copy = element(".heroCopy").getBoundingClientRect();
+    const buttons = element(".hero .actions").getBoundingClientRect();
+    const search = element(".hero .homeSearch").getBoundingClientRect();
+    const font = root.fontFamily.split(",")[0].replace(/["']/g, "").trim();
+    const fontVariable = root.getPropertyValue("--font-energy");
+    return { revision: root.getPropertyValue("--energy-ui-revision").trim(), display: style(".heroGrid").display, heading: style(".hero h1").color, accent: style(".hero h1 em").color, brand: style(".brand b").color, primary: style(".hero .primary").backgroundColor, margin: parseFloat(style(".hero .homeSearch").marginTop), center: Math.abs(copy.left + copy.width / 2 - innerWidth / 2), gap: search.top - buttons.bottom, font, fontVariable, fontLoaded: [...document.fonts].some(face => face.family.replace(/["']/g, "") === font && face.status === "loaded") };
+  });
+  expect(theme.revision).toBe("premium-v2");
+  expect(theme.display).toBe("block");
+  expect(theme.heading).toBe("rgb(20, 41, 67)");
+  expect(theme.accent).toBe("rgb(184, 75, 10)");
+  expect(theme.brand).toBe("rgb(184, 75, 10)");
+  expect(theme.primary).toBe("rgb(25, 68, 127)");
+  expect(theme.margin).toBeGreaterThan(0);
+  expect(theme.center).toBeLessThan(2);
+  expect(theme.gap).toBeGreaterThan(0);
+  expect(theme.fontVariable).toContain(theme.font);
+  expect(theme.fontLoaded).toBeTruthy();
+  expect(failed).toEqual([]);
+  await page.goto("/tools/");
+  await expect(page.locator(".card").first()).toHaveCSS("border-radius", "17px");
+  await page.goto("/solar/solar-panel-calculator/");
+  await expect(page.locator(".calculatorGuide")).toHaveCSS("border-radius", "20px");
+  await page.goto("/guides/solar-payback/");
+  await expect(page.locator(".articleContents")).toHaveCSS("border-radius", "13px");
 });

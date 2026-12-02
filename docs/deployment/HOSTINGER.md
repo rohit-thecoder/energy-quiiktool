@@ -64,3 +64,9 @@ Manage seller authorization with the owner of quiiktool.com. Copy the exact auth
 ## Hosting references
 
 [Next.js static exports](https://nextjs.org/docs/app/guides/static-exports) · [Hostinger Help Center](https://support.hostinger.com/)
+
+## Production appearance and cache troubleshooting
+
+The app intentionally imports a single global stylesheet, app/style.css. Its base styles come before the premium rules in the same CSS entry so webpack's static export cannot reorder independent global stylesheets. The export verifier checks the premium revision and referenced CSS assets, and Playwright checks actual computed production colors, layout and loaded font.
+
+After changing the UI, stop the dev server, pull main and run `bun run build:hostinger`. This removes stale local export and ZIP files before building. Preview the generated files with `bun run preview:production` and visit http://localhost:4173, not port 3000. If the preview matches the expected design, deploy that exact ZIP to the dedicated subdomain document root. Back up the existing site first. Upload the new fingerprinted _next assets before replacing HTML and route payloads, and preserve old hashed assets during the transition. Merge the supplied .htaccess with any required hosting rules. Purge the Hostinger site/CDN cache if enabled, then reload with Ctrl+F5 or a private window. Check Network in browser developer tools for CSS and WOFF2 assets returning HTTP 200 with correct MIME types rather than HTML/404. Do not delete the root quiiktool.com site or unrelated subdomains.

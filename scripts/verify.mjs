@@ -8,6 +8,7 @@ const root = "out",
   descriptions = new Set();
 assert.equal(urls.length, new Set(urls).size);
 let links = 0;
+const checkedAssets = new Set();
 for (const url of urls) {
   const p = new URL(url).pathname,
     html = fs.readFileSync(path.join(root, p, "index.html"), "utf8"),
@@ -32,6 +33,26 @@ for (const url of urls) {
     );
     links++;
   }
+  // Check the assets referenced by the exported HTML, not the dev server.
+  const styles = [...html.matchAll(/<link\b[^>]*>/g)].map(m=>m[0]).filter(tag=>/\brel="stylesheet"/.test(tag)).map(tag=>tag.match(/\bhref="([^"]+)"/)?.[1]).filter(Boolean);
+  assert.ok(styles.length > 0, p + " stylesheet links");
+  let premium = false;
+  for (const href of styles) {
+    if (!href.startsWith("/_next/")) continue;
+    const cssPath = path.join(root, href.split("?")[0]);
+    assert.ok(fs.existsSync(cssPath), p + " missing stylesheet " + href);
+    const css = fs.readFileSync(cssPath, "utf8");
+    if (/--energy-ui-revision:\s*premium-v2/.test(css)) premium = true;
+    if (checkedAssets.has(cssPath)) continue;
+    checkedAssets.add(cssPath);
+    for (const [, asset] of css.matchAll(/url\(\s*["']?([^"')\s]+)["']?\s*\)/g)) {
+      if (/^(data:|https?:|#|\/\/)/.test(asset)) continue;
+      const clean = asset.split(/[?#]/)[0];
+      const absolute = clean.startsWith("/") ? path.join(root, clean) : path.resolve(path.dirname(cssPath), clean);
+      assert.ok(fs.existsSync(absolute), href + " missing CSS asset " + asset);
+    }
+  }
+  assert.ok(premium, p + " missing premium stylesheet revision");
   if (p.startsWith("/guides/") && p !== "/guides/") {
     assert.ok(html.includes("articleContents") && html.includes("articleMeta"), p + " editorial content");
     assert.ok(html.includes('"@type":"Article"'), p + " Article schema");

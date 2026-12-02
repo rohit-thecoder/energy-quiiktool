@@ -12,7 +12,8 @@
     "seo:check": "node scripts/verify.mjs",
     "verify:export": "node scripts/verify.mjs",
     "preview:static": "python3 -m http.server 4173 --directory out",
-    "build:hostinger": "bun run lint && bun run typecheck && bun run test && bun run build && bun run verify:export && node scripts/package-hostinger.mjs"
+    "build:hostinger": "node scripts/clean-release.mjs && bun run lint && bun run typecheck && bun run test && bun run build && bun run verify:export && node scripts/package-hostinger.mjs",
+    "preview:production": "bun run preview:static"
   },
   "dependencies": {
     "autoprefixer": "^10.4.20",
